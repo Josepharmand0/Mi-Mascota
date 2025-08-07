@@ -1,0 +1,13 @@
+
+.table-container {
+  max-height: calc(100vh - 120px); /* altura máxima, ajusta 200px según header o paddings */
+  overflow-y: auto; /* scroll vertical */
+  overflow-x: auto; /* scroll horizontal si es necesario */
+  border: 1px solid #dee2e6; /* borde opcional */
+  background: white; /* para que no se vea el fondo de la marca de agua */
+}
+
+.table {
+  margin-bottom: 0; /* quita espacio extra debajo de la tabla */
+  width: 100%; /* tabla ocupa el ancho disponible */
+}

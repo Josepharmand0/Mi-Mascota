@@ -1,0 +1,98 @@
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Usuarios</h3>
+    <button class="btn btn-success" (click)="openModal()">Nuevo Usuario</button>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border"></div>
+  </div>
+
+  <div class="table-container">
+    <table class="table table-bordered table-striped" *ngIf="!loading">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Usuario</th>
+          <th>Perfil</th>
+          <th>Persona</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of usuarios">
+          <td>{{ u.idUser }}</td>
+          <td>{{ u.nameUser }}</td>
+          <td>{{ getProfileName(u.idProfileUser) }}</td>
+          <td>{{ getPersonName(u.idPersonUser) }}</td>
+          <td>
+            <button class="btn btn-primary btn-sm me-2" (click)="openModal(u)">Editar</button>
+            <button class="btn btn-danger btn-sm" (click)="deleteUser(u.idUser!)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="usuarioModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ selectedUser ? 'Editar Usuario' : 'Nuevo Usuario' }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label>Usuario</label>
+          <input type="text" class="form-control" [(ngModel)]="formUser.nameUser">
+        </div>
+
+        <!-- Contraseña con icono -->
+        <div class="mb-3">
+          <label>Contraseña</label>
+          <div class="position-relative">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              class="form-control pe-5"
+              [(ngModel)]="formUser.passwordUser"
+            >
+            <button
+              type="button"
+              class="btn position-absolute top-50 end-0 translate-middle-y me-2 p-0"
+              (click)="togglePassword()"
+              tabindex="-1"
+            >
+              <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label>Perfil</label>
+          <select class="form-select" [(ngModel)]="formUser.idProfileUser">
+            <option value="0" disabled>Seleccione un perfil</option>
+            <option *ngFor="let p of profiles" [value]="p.idProfile">{{ p.nameProfile }}</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label>Persona</label>
+          <select class="form-select" [(ngModel)]="formUser.idPersonUser">
+            <option value="0" disabled>Seleccione una persona</option>
+            <option *ngFor="let per of persons" [value]="per.idPerson">{{ per.namePerson }} {{ per.lastNamePerson }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal" [disabled]="loadingSave">Cancelar</button>
+        <button class="btn btn-success" (click)="saveUser()" [disabled]="loadingSave">
+          <span *ngIf="!loadingSave">Guardar</span>
+          <span *ngIf="loadingSave">
+            <span class="spinner-border spinner-border-sm"></span> Guardando...
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

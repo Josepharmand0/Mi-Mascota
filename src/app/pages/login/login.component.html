@@ -1,0 +1,195 @@
+<!-- Formulario de login -->
+<div *ngIf="!showRegister" class="d-flex justify-content-center align-items-center vh-100 bg-light">
+  <div class="login-container">
+    <img src="./app/assets/Logo.png" alt="App Mi Mascota" class="img-fluid mb-3" />
+    <h2 class="text-center text-success">Iniciar Sesión</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate class="mt-4">
+      <!-- Usuario -->
+      <div class="mb-3">
+        <label class="form-label">Usuario</label>
+        <input type="text" formControlName="userName"
+          class="form-control" placeholder="Usuario"
+          [ngClass]="{ 'is-invalid': submitted && fLogin['userName'].invalid }">
+        <div *ngIf="submitted && fLogin['userName'].errors" class="invalid-feedback">
+          El usuario es obligatorio.
+        </div>
+      </div>
+
+      <!-- Password con icono -->
+      <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+        <div class="position-relative">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            class="form-control pe-5"
+            placeholder="Contraseña"
+            [ngClass]="{ 'is-invalid': submitted && fLogin['password'].invalid }"
+          >
+          <!-- Botón icono -->
+          <button
+            type="button"
+            class="btn position-absolute top-50 end-0 translate-middle-y me-2 p-0"
+            (click)="togglePassword()"
+            tabindex="-1"
+          >
+            <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+          </button>
+          <div *ngIf="submitted && fLogin['password'].errors" class="invalid-feedback">
+            La contraseña es obligatoria.
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTÓN LOGIN -->
+      <button type="submit" class="btn btn-success w-100" [disabled]="loadingLogin">
+        <span *ngIf="!loadingLogin">Ingresar</span>
+        <span *ngIf="loadingLogin">
+          <span class="spinner-border spinner-border-sm"></span> Ingresando...
+        </span>
+      </button>
+    </form>
+
+    <div class="footer text-center my-3">
+      <div>¿No tienes cuenta? <a href="#" (click)="toggleRegister()">Regístrate</a></div>
+      <div class="mt-3"><a href="#" (click)="openRecoverModal($event)">¿Olvidaste tu contraseña?</a></div>
+    </div>
+  </div>
+
+  <!-- Modal Bootstrap -->
+  <div class="modal fade" id="recoverModal" tabindex="-1" aria-labelledby="recoverModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recoverModalLabel">Recuperar contraseña</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <label for="recoverEmail" class="form-label">Correo electrónico</label>
+          <input type="email" class="form-control" id="recoverEmail" [(ngModel)]="recoverEmail" name="recoverEmail" placeholder="correo@correo.com">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <!-- BOTÓN ENVIAR MODAL -->
+          <button type="button" class="btn btn-success" (click)="sendRecover()" [disabled]="loadingRecover">
+            <span *ngIf="!loadingRecover">Enviar</span>
+            <span *ngIf="loadingRecover">
+              <span class="spinner-border spinner-border-sm"></span> Enviando...
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Formulario de registro -->
+<div *ngIf="showRegister" class="d-flex justify-content-center align-items-center bg-light">
+  <div class="login-container">
+    <img src="./app/assets/Logo.png" alt="App Mi Mascota" class="img-fluid mb-3" />
+    <h2 class="text-center text-success">Registrar Usuario</h2>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()" novalidate class="mt-4">
+      <!-- Nombre -->
+      <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" formControlName="firstName"
+          class="form-control" placeholder="Nombre"
+          [ngClass]="{ 'is-invalid': submitted2 && fRegister['firstName'].invalid }">
+        <div *ngIf="submitted2 && fRegister['firstName'].errors" class="invalid-feedback">
+          El nombre es obligatorio.
+        </div>
+      </div>
+
+      <!-- Apellido -->
+      <div class="mb-3">
+        <label class="form-label">Apellido</label>
+        <input type="text" formControlName="lastName"
+          class="form-control" placeholder="Apellido"
+          [ngClass]="{ 'is-invalid': submitted2 && fRegister['lastName'].invalid }">
+        <div *ngIf="submitted2 && fRegister['lastName'].errors" class="invalid-feedback">
+          El apellido es obligatorio.
+        </div>
+      </div>
+
+      <!-- Correo -->
+      <div class="mb-3">
+        <label class="form-label">Correo electrónico</label>
+        <input type="email" formControlName="email"
+          class="form-control" placeholder="Correo electrónico"
+          [ngClass]="{ 'is-invalid': submitted2 && fRegister['email'].invalid }">
+        <div *ngIf="submitted2 && fRegister['email'].errors" class="invalid-feedback">
+          <span *ngIf="fRegister['email'].errors['required']">El correo es obligatorio.</span>
+          <span *ngIf="fRegister['email'].errors['email']">Correo inválido.</span>
+        </div>
+      </div>
+
+       <!-- Teléfono (opcional) -->
+      <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="text" formControlName="phone"
+          class="form-control" placeholder="Número de teléfono (opcional)">
+      </div>
+
+      <!-- Dirección (opcional) -->
+      <div class="mb-3">
+        <label class="form-label">Dirección</label>
+        <input type="text" formControlName="address"
+          class="form-control" placeholder="Dirección (opcional)">
+      </div>
+
+      <!-- Contraseña con icono -->
+      <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+        <div class="position-relative">
+          <input
+            [type]="showPasswordRegister ? 'text' : 'password'"
+            formControlName="password"
+            class="form-control pe-5"
+            placeholder="Contraseña"
+            [ngClass]="{ 'is-invalid': submitted2 && fRegister['password'].invalid }"
+          >
+          <!-- Botón icono -->
+          <button
+            type="button"
+            class="btn position-absolute top-50 end-0 translate-middle-y me-2 p-0"
+            (click)="togglePasswordRegister()"
+            tabindex="-1"
+          >
+            <i class="bi" [ngClass]="showPasswordRegister ? 'bi-eye-slash' : 'bi-eye'"></i>
+          </button>
+          <div *ngIf="submitted2 && fRegister['password'].errors" class="invalid-feedback">
+            La contraseña es obligatoria.
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Perfil -->
+      <div class="mb-3">
+        <label class="form-label">Perfil</label>
+        <select formControlName="profileId"
+          class="form-select"
+          [ngClass]="{ 'is-invalid': submitted2 && fRegister['profileId'].invalid }">
+          <option value="">Seleccione un perfil</option>
+          <option *ngFor="let profile of listProfiles" [value]="profile.idProfile">{{ profile.nameProfile }}</option>
+        </select>
+        <div *ngIf="submitted2 && fRegister['profileId'].errors" class="invalid-feedback">
+          Seleccione un perfil.
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-success w-100" [disabled]="loadingRegister">
+        <span *ngIf="!loadingRegister">Registrar</span>
+        <span *ngIf="loadingRegister">
+          <span class="spinner-border spinner-border-sm"></span> Registrando...
+        </span>
+      </button>
+    </form>
+
+    <div class="footer text-center my-3">
+      <div>¿Tienes cuenta? <a href="#" (click)="toggleRegister()">Iniciar Sesión</a></div>
+    </div>
+  </div>
+</div>

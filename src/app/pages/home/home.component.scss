@@ -1,0 +1,33 @@
+.bg-dark {
+  min-height: 100%;
+}
+
+.nav-link.active {
+  background-color: #198754;
+  border-radius: 5px;
+}
+
+/* Contenedor de contenido con marca de agua */
+.content-container {
+  position: relative;
+  background: #fff; /* Fondo blanco base */
+  min-height: 100vh;
+}
+
+/* Marca de agua */
+.content-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('../../assets/Dashboard.png') no-repeat center center;
+  background-size: 300px; /* Tamaño de la marca de agua */
+  opacity: 0.07; /* Marca de agua más sutil */
+  pointer-events: none; /* No bloquea clics */
+  z-index: 0;
+}
+
+/* Aseguramos que el contenido vaya por encima de la marca de agua */
+.content-container > * {
+  position: relative;
+  z-index: 1;
+}

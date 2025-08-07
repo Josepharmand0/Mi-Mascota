@@ -1,0 +1,65 @@
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Perfiles</h3>
+    <button class="btn btn-success" (click)="openModal()">Nuevo Perfil</button>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border"></div>
+  </div>
+
+  <div class="table-container">
+    <table class="table table-bordered table-striped" *ngIf="!loading">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nombre Perfil</th>
+          <th>Descripción</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of perfiles">
+          <td>{{ p.idProfile }}</td>
+          <td>{{ p.nameProfile }}</td>
+          <td>{{ p.descriptionProfile }}</td>
+          <td>
+            <button class="btn btn-primary btn-sm me-2" (click)="openModal(p)">Editar</button>
+            <button class="btn btn-danger btn-sm" (click)="deleteProfile(p.idProfile!)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="perfilModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ selectedProfile ? 'Editar Perfil' : 'Nuevo Perfil' }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label>Nombre Perfil</label>
+          <input type="text" class="form-control" [(ngModel)]="formProfile.nameProfile">
+        </div>
+        <div class="mb-3">
+          <label>Descripción</label>
+          <textarea class="form-control" [(ngModel)]="formProfile.descriptionProfile"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal" [disabled]="loadingSave">Cancelar</button>
+        <button class="btn btn-success" (click)="saveProfile()" [disabled]="loadingSave">
+          <span *ngIf="!loadingSave">Guardar</span>
+          <span *ngIf="loadingSave">
+            <span class="spinner-border spinner-border-sm"></span> Guardando...
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

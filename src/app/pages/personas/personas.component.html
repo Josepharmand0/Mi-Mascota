@@ -1,0 +1,83 @@
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Personas</h3>
+    <button class="btn btn-success" (click)="openModal()">Nueva Persona</button>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border"></div>
+  </div>
+
+  <div class="table-container">
+    <table class="table table-bordered table-striped" *ngIf="!loading">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Correo</th>
+          <th>Teléfono</th>
+          <th>Dirección</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of personas">
+          <td>{{ p.idPerson }}</td>
+          <td>{{ p.namePerson }}</td>
+          <td>{{ p.lastNamePerson }}</td>
+          <td>{{ p.emailPerson }}</td>
+          <td>{{ p.telefonePerson }}</td>
+          <td>{{ p.addressPerson }}</td>
+          <td>
+            <button class="btn btn-primary btn-sm me-2" (click)="openModal(p)">Editar</button>
+            <button class="btn btn-danger btn-sm" (click)="deletePerson(p.idPerson!)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="personaModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ selectedPerson ? 'Editar Persona' : 'Nueva Persona' }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label>Nombre</label>
+          <input type="text" class="form-control" [(ngModel)]="formPerson.namePerson">
+        </div>
+        <div class="mb-3">
+          <label>Apellido</label>
+          <input type="text" class="form-control" [(ngModel)]="formPerson.lastNamePerson">
+        </div>
+        <div class="mb-3">
+          <label>Correo</label>
+          <input type="email" class="form-control" [(ngModel)]="formPerson.emailPerson">
+        </div>
+        <div class="mb-3">
+          <label>Teléfono</label>
+          <input type="text" class="form-control" [(ngModel)]="formPerson.telefonePerson">
+        </div>
+        <div class="mb-3">
+          <label>Dirección</label>
+          <input type="text" class="form-control" [(ngModel)]="formPerson.addressPerson">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal" [disabled]="loadingSave">Cancelar</button>
+        <button class="btn btn-success" (click)="savePerson()" [disabled]="loadingSave">
+          <span *ngIf="!loadingSave">Guardar</span>
+          <span *ngIf="loadingSave">
+            <span class="spinner-border spinner-border-sm"></span> Guardando...
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
